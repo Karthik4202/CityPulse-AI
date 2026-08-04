@@ -40,6 +40,8 @@ const API_ENDPOINTS = {
     UNREAD_COUNT: "/notifications/unread/count",
     MARK_READ: (notificationId) => `/notifications/${notificationId}/read`,
     MARK_ALL_READ: "/notifications/read-all",
+    DELETE: (notificationId) => `/notifications/${notificationId}`,
+    DELETE_ALL: "/notifications",
   },
 
   OFFICER: {

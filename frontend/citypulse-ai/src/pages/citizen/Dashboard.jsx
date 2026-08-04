@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { PlusCircle } from "lucide-react";
 
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import SectionCard from "@/components/dashboard/SectionCard";
+import Button from "@/components/common/Button/Button";
 import {
   DashboardStats,
   RecentComplaints,
   QuickActions,
+  ComplaintProgress,
+  DashboardNotifications,
 } from "@/components/citizen/Dashboard";
 
 import userService from "@/services/userService";
@@ -50,22 +55,40 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 md:space-y-8">
       <DashboardHeader
         title={`Welcome back${user?.firstName ? `, ${user.firstName}` : ""}`}
-        subtitle="Track your complaints, monitor AI analysis, and stay updated with every stage of resolution."
+        subtitle="Track complaints, follow progress, and stay updated through every stage of resolution."
+        action={
+          <Link to="/citizen/complaints/new">
+            <Button
+              leftIcon={<PlusCircle size={18} aria-hidden="true" />}
+              className="w-full sm:w-auto"
+            >
+              New Complaint
+            </Button>
+          </Link>
+        }
       />
 
       <DashboardStats dashboard={dashboard} loading={loading} />
 
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="space-y-6 xl:col-span-2">
           <RecentComplaints complaints={complaints} loading={loading} />
+          <ComplaintProgress dashboard={dashboard} loading={loading} />
         </div>
 
-        <SectionCard title="Quick Actions" subtitle="Frequently used actions">
-          <QuickActions />
-        </SectionCard>
+        <div className="space-y-6">
+          <SectionCard
+            title="Quick actions"
+            subtitle="Common citizen tasks"
+          >
+            <QuickActions />
+          </SectionCard>
+
+          <DashboardNotifications />
+        </div>
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ const DashboardLayout = () => {
   const { collapsed, toggleSidebar } = useSidebar();
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-canvas font-sans">
       {/* Sidebar */}
       <Sidebar
         collapsed={collapsed}

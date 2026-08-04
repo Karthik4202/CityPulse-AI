@@ -105,14 +105,16 @@ const Sidebar = ({ open, onClose, collapsed }) => {
       {/* Footer */}
       {!collapsed && (
         <div className="border-t border-slate-100 p-4">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <p className="text-sm font-semibold text-slate-900">CityPulse AI</p>
-
-            <p className="mt-2 text-xs leading-5 text-slate-500">
-              Smart City Complaint Management Platform powered by AI.
+          <div className="rounded-xl border border-slate-200 bg-canvas p-4">
+            <p className="text-sm font-semibold tracking-tight text-slate-900">
+              CityPulse AI
             </p>
 
-            <div className="mt-4 border-t border-slate-200 pt-3">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+              Smart city complaint management powered by AI.
+            </p>
+
+            <div className="mt-3 border-t border-slate-200 pt-3">
               <span className="text-xs font-medium text-slate-400">
                 Version 1.0
               </span>

@@ -3,10 +3,10 @@ import ProfileForm from "@/components/shared/ProfileForm";
 
 const Profile = () => {
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-5xl space-y-6 md:space-y-8">
       <DashboardHeader
-        title="My Profile"
-        subtitle="Manage your personal information and account security."
+        title="My profile"
+        subtitle="Update your personal details and keep your account secure."
       />
 
       <ProfileForm />

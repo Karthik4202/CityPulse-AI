@@ -1,20 +1,71 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
-  Hourglass,
-  ClipboardList,
-  Loader2,
-  CheckCircle2,
   AlertTriangle,
+  Bell,
+  CheckCircle2,
+  ClipboardCheck,
+  ClipboardList,
+  Hourglass,
+  Loader2,
+  Users,
 } from "lucide-react";
 
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import StatsCard from "@/components/dashboard/StatsCard";
 import SectionCard from "@/components/dashboard/SectionCard";
 import LoadingSkeleton from "@/components/dashboard/LoadingSkeleton";
+import Button from "@/components/common/Button/Button";
 import ComplaintQueueTable from "@/components/shared/ComplaintQueueTable";
+import DashboardQuickActions from "@/components/shared/DashboardQuickActions";
+import WorkloadProgress from "@/components/shared/WorkloadProgress";
 
 import departmentManagerService from "@/services/departmentManagerService";
 import useAuth from "@/hooks/useAuth";
+
+const QUICK_ACTIONS = [
+  {
+    title: "Complaint queue",
+    description: "Review AI recommendations",
+    icon: ClipboardList,
+    path: "/department-manager/complaints",
+  },
+  {
+    title: "Active complaints",
+    description: "Monitor assigned work",
+    icon: ClipboardCheck,
+    path: "/department-manager/complaints/active",
+  },
+  {
+    title: "Resolved complaints",
+    description: "Browse closed cases",
+    icon: CheckCircle2,
+    path: "/department-manager/complaints/resolved",
+  },
+  {
+    title: "Officers",
+    description: "Manage department staff",
+    icon: Users,
+    path: "/department-manager/officers",
+  },
+  {
+    title: "Notifications",
+    description: "Workflow alerts",
+    icon: Bell,
+    path: "/notifications",
+  },
+];
+
+const WORKLOAD_STAGES = [
+  {
+    key: "pendingReviewComplaints",
+    label: "Pending Review",
+    tone: "bg-amber-500",
+  },
+  { key: "assignedComplaints", label: "Assigned", tone: "bg-brand-600" },
+  { key: "inProgressComplaints", label: "In Progress", tone: "bg-teal-500" },
+  { key: "resolvedComplaints", label: "Resolved", tone: "bg-green-600" },
+];
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -52,63 +103,117 @@ const Dashboard = () => {
     }
   };
 
+  const pending = dashboard.pendingReviewComplaints ?? 0;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 md:space-y-8">
       <DashboardHeader
         title={`Welcome back${user?.firstName ? `, ${user.firstName}` : ""}`}
-        subtitle="Review AI recommendations and manage your department's complaint queue."
+        subtitle="Review AI recommendations, assign officers, and keep the department queue moving."
+        action={
+          <Link to="/department-manager/complaints">
+            <Button
+              leftIcon={<ClipboardList size={18} aria-hidden="true" />}
+              className="w-full sm:w-auto"
+            >
+              Open queue
+            </Button>
+          </Link>
+        }
       />
 
       {loading ? (
         <LoadingSkeleton cards={5} />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           <StatsCard
             title="Pending Review"
             value={dashboard.pendingReviewComplaints}
             icon={Hourglass}
             color="orange"
+            subtitle="Needs your decision"
           />
           <StatsCard
             title="Assigned"
             value={dashboard.assignedComplaints}
             icon={ClipboardList}
             color="blue"
+            subtitle="With officers"
           />
           <StatsCard
             title="In Progress"
             value={dashboard.inProgressComplaints}
             icon={Loader2}
             color="teal"
+            subtitle="Field work active"
           />
           <StatsCard
             title="Resolved"
             value={dashboard.resolvedComplaints}
             icon={CheckCircle2}
             color="green"
+            subtitle="Closed cases"
           />
           <StatsCard
             title="Critical"
             value={dashboard.criticalComplaints}
             icon={AlertTriangle}
             color="red"
+            subtitle="High priority"
           />
-        </div>
+        </section>
       )}
 
-      <SectionCard
-        title="Complaint Queue"
-        subtitle="Latest complaints awaiting department action."
-      >
-        {loading ? (
-          <LoadingSkeleton cards={3} />
-        ) : (
-          <ComplaintQueueTable
-            complaints={queue.slice(0, 6)}
-            detailBasePath="/department-manager/complaints"
+      <div className="grid gap-6 xl:grid-cols-3">
+        <div className="space-y-6 xl:col-span-2">
+          <SectionCard
+            title="Complaint queue"
+            subtitle={
+              loading
+                ? "Loading queue…"
+                : pending > 0
+                  ? `${pending} complaint${pending === 1 ? "" : "s"} awaiting review`
+                  : "Latest complaints awaiting department action"
+            }
+            action={
+              <Link to="/department-manager/complaints">
+                <Button size="sm" variant="outline">
+                  View all
+                </Button>
+              </Link>
+            }
+          >
+            {loading ? (
+              <LoadingSkeleton rows={4} />
+            ) : (
+              <ComplaintQueueTable
+                complaints={queue.slice(0, 6)}
+                detailBasePath="/department-manager/complaints"
+                emptyTitle="Queue is clear"
+                emptyDescription="New complaints routed to your department will show up here."
+              />
+            )}
+          </SectionCard>
+
+          <WorkloadProgress
+            title="Department workload"
+            subtitle="How the department caseload is distributed."
+            dashboard={dashboard}
+            stages={WORKLOAD_STAGES}
+            resolvedKey="resolvedComplaints"
+            loading={loading}
           />
-        )}
-      </SectionCard>
+        </div>
+
+        <div className="space-y-6">
+          <SectionCard
+            title="Quick actions"
+            subtitle="Common manager tasks"
+          >
+            <DashboardQuickActions actions={QUICK_ACTIONS} />
+          </SectionCard>
+        </div>
+      </div>
     </div>
   );
 };
