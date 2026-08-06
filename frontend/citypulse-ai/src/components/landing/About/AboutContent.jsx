@@ -50,7 +50,7 @@ const AboutContent = () => {
 
           return (
             <div key={feature.title} className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-brand-800 shadow-soft-sm ring-1 ring-slate-200">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-surface text-brand-800 shadow-soft-sm ring-1 ring-slate-200">
                 <Icon size={20} aria-hidden="true" />
               </div>
 

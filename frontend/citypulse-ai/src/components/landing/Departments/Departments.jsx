@@ -64,7 +64,7 @@ const Departments = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.35, delay: index * 0.05 }}
-                className="rounded-xl border border-slate-200 bg-white p-6 shadow-soft-sm transition duration-200 hover:border-brand-200 hover:shadow-soft-md"
+                className="rounded-xl border border-slate-200 bg-surface p-6 shadow-soft-sm transition duration-200 hover:border-brand-200 hover:shadow-soft-md"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-800">
                   <Icon size={20} aria-hidden="true" />

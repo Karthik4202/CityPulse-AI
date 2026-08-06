@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 
+import LightPlate from "@/components/common/LightPlate";
 import AboutCity from "@/assets/illustrations/about-city.svg";
 
 const AboutIllustration = () => {
@@ -13,12 +14,18 @@ const AboutIllustration = () => {
     >
       <div className="relative w-full max-w-lg">
         <div className="absolute inset-8 rounded-full bg-brand-100/40 blur-3xl" />
-        <img
-          src={AboutCity}
-          alt="Municipal teams coordinating civic responses"
-          className="relative z-10 mx-auto w-full object-contain"
-          draggable={false}
-        />
+        <LightPlate
+          padding="lg"
+          rounded="rounded-2xl"
+          className="relative z-10 w-full"
+        >
+          <img
+            src={AboutCity}
+            alt="Municipal teams coordinating civic responses"
+            className="mx-auto w-full object-contain"
+            draggable={false}
+          />
+        </LightPlate>
       </div>
     </motion.div>
   );

@@ -43,10 +43,7 @@ const SidebarItem = ({
         `
         }
       >
-        <Icon
-          size={20}
-          className="shrink-0 transition-transform duration-200 group-hover:scale-110"
-        />
+        <Icon size={20} className="shrink-0" />
 
         {!collapsed && <span className="truncate">{label}</span>}
       </NavLink>

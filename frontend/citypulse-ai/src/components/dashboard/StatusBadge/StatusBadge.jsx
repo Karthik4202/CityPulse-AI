@@ -1,25 +1,32 @@
 const variants = {
   OPEN: "bg-brand-50 text-brand-800 ring-brand-200",
 
-  UNDER_REVIEW: "bg-amber-50 text-amber-800 ring-amber-200",
+  UNDER_REVIEW:
+    "bg-[var(--color-warning-bg)] text-[var(--color-warning-fg)] ring-[var(--color-warning-ring)]",
 
-  ASSIGNED: "bg-sky-50 text-sky-800 ring-sky-200",
+  ASSIGNED:
+    "bg-[var(--color-sky-bg)] text-[var(--color-sky-fg)] ring-[var(--color-sky-ring)]",
 
-  IN_PROGRESS: "bg-cyan-50 text-cyan-800 ring-cyan-200",
+  IN_PROGRESS:
+    "bg-[var(--color-cyan-bg)] text-[var(--color-cyan-fg)] ring-[var(--color-cyan-ring)]",
 
-  RESOLVED: "bg-green-50 text-green-800 ring-green-200",
+  RESOLVED:
+    "bg-[var(--color-success-bg)] text-[var(--color-success-fg)] ring-[var(--color-success-ring)]",
 
-  REJECTED: "bg-red-50 text-red-800 ring-red-200",
+  REJECTED:
+    "bg-[var(--color-danger-bg)] text-[var(--color-danger-fg)] ring-[var(--color-danger-ring)]",
 
   CLOSED: "bg-slate-100 text-slate-700 ring-slate-200",
 
-  CRITICAL: "bg-red-50 text-red-800 ring-red-200",
+  CRITICAL:
+    "bg-[var(--color-danger-bg)] text-[var(--color-danger-fg)] ring-[var(--color-danger-ring)]",
 
-  HIGH: "bg-orange-50 text-orange-800 ring-orange-200",
+  HIGH: "bg-[var(--color-orange-bg)] text-[var(--color-orange-fg)] ring-[var(--color-orange-ring)]",
 
-  MEDIUM: "bg-amber-50 text-amber-800 ring-amber-200",
+  MEDIUM:
+    "bg-[var(--color-warning-bg)] text-[var(--color-warning-fg)] ring-[var(--color-warning-ring)]",
 
-  LOW: "bg-green-50 text-green-800 ring-green-200",
+  LOW: "bg-[var(--color-success-bg)] text-[var(--color-success-fg)] ring-[var(--color-success-ring)]",
 };
 
 const StatusBadge = ({ status, className = "" }) => {

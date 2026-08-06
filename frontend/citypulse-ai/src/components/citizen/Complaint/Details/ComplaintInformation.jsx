@@ -23,7 +23,7 @@ const ComplaintInformation = ({ complaint }) => {
   if (!complaint) return null;
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white shadow-soft-sm">
+    <section className="rounded-xl border border-slate-200 bg-surface shadow-soft-sm">
       <div className="border-b border-slate-200 px-5 py-4 md:px-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">

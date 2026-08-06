@@ -42,7 +42,7 @@ const HeroFeatures = () => {
         return (
           <div
             key={feature.title}
-            className="group rounded-xl border border-slate-200 bg-white p-4 shadow-soft-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft-md"
+            className="group rounded-xl border border-slate-200 bg-surface p-4 shadow-soft-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft-md"
           >
             <div className="flex items-start gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-800">

@@ -142,7 +142,7 @@ const ProfileForm = () => {
 
   return (
     <div className="space-y-6">
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-soft-sm">
+      <section className="overflow-hidden rounded-xl border border-slate-200 bg-surface shadow-soft-sm">
         <div className="border-b border-slate-200 bg-gradient-to-br from-brand-50 via-white to-canvas px-5 py-6 md:px-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div
@@ -161,12 +161,12 @@ const ProfileForm = () => {
               </p>
 
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-brand-800 ring-1 ring-brand-100">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface px-2.5 py-1 text-xs font-semibold text-brand-800 ring-1 ring-brand-100">
                   <Shield size={13} aria-hidden="true" />
                   {roleLabel}
                 </span>
                 {user?.phoneNumber && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
                     <Phone size={13} aria-hidden="true" />
                     {user.phoneNumber}
                   </span>

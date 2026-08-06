@@ -59,7 +59,7 @@ const NotificationCard = ({ notification, onClick, onDelete, deleting }) => {
       className={`group flex w-full items-start gap-3 rounded-xl border px-4 py-4 transition duration-200 md:gap-4 md:px-5 ${
         unread
           ? "border-brand-200 bg-brand-50/40 hover:border-brand-300 hover:bg-brand-50"
-          : "border-slate-200 bg-white hover:border-slate-300 hover:bg-canvas"
+          : "border-slate-200 bg-surface hover:border-slate-300 hover:bg-canvas"
       }`}
     >
       <button
@@ -104,12 +104,12 @@ const NotificationCard = ({ notification, onClick, onDelete, deleting }) => {
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {notification.complaintId && (
-              <span className="rounded-md bg-white px-2 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200">
+              <span className="rounded-md bg-surface px-2 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200">
                 {notification.complaintId}
               </span>
             )}
             {notification.type && (
-              <span className="rounded-md bg-white px-2 py-1 text-[11px] font-medium uppercase tracking-wide text-slate-500 ring-1 ring-slate-200">
+              <span className="rounded-md bg-surface px-2 py-1 text-[11px] font-medium uppercase tracking-wide text-slate-500 ring-1 ring-slate-200">
                 {String(notification.type).replaceAll("_", " ")}
               </span>
             )}

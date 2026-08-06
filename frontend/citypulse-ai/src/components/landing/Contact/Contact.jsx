@@ -8,6 +8,7 @@ import Textarea from "@/components/forms/Textarea/Textarea";
 import Button from "@/components/common/Button/Button";
 import SectionTitle from "@/components/common/SectionTitle/SectionTitle";
 
+import LightPlate from "@/components/common/LightPlate";
 import ContactSupport from "@/assets/illustrations/contact-support.svg";
 
 const contactDetails = [
@@ -57,7 +58,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id="contact" className="bg-surface py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionTitle
           eyebrow="Contact"
@@ -75,12 +76,18 @@ const Contact = () => {
           >
             <div className="relative mx-auto w-full max-w-sm lg:mx-0">
               <div className="absolute inset-8 rounded-full bg-brand-100/40 blur-3xl" />
-              <img
-                src={ContactSupport}
-                alt="Contact CityPulse AI support"
-                className="relative z-10 mx-auto w-full object-contain"
-                draggable={false}
-              />
+              <LightPlate
+                padding="lg"
+                rounded="rounded-2xl"
+                className="relative z-10 w-full"
+              >
+                <img
+                  src={ContactSupport}
+                  alt="Contact CityPulse AI support"
+                  className="mx-auto w-full object-contain"
+                  draggable={false}
+                />
+              </LightPlate>
             </div>
 
             <div className="mt-8 space-y-3">

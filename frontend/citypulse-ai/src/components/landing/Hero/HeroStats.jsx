@@ -26,7 +26,7 @@ const statistics = [
 
 const HeroStats = () => {
   return (
-    <section id="impact" className="border-b border-slate-200 bg-white py-16 sm:py-20">
+    <section id="impact" className="border-b border-slate-200 bg-surface py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionTitle
           eyebrow="Platform Impact"

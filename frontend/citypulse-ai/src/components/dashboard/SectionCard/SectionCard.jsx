@@ -13,7 +13,7 @@ const SectionCard = ({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-soft-sm ${className}`}
+      className={`overflow-hidden rounded-xl border border-slate-200 bg-surface shadow-soft-sm ${className}`}
     >
       {(title || subtitle || action) && (
         <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">

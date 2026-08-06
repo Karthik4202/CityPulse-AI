@@ -4,6 +4,8 @@ import { Menu } from "lucide-react";
 import { motion } from "framer-motion";
 
 import Button from "@/components/common/Button/Button";
+import LightPlate from "@/components/common/LightPlate";
+import ThemeToggle from "@/components/common/ThemeToggle";
 import NavLinks from "./NavLinks";
 import MobileMenu from "./MobileMenu";
 
@@ -79,17 +81,19 @@ const Navbar = () => {
         transition={{ duration: 0.35 }}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-slate-200/90 bg-white/95 shadow-soft-sm backdrop-blur-md"
-            : "border-b border-transparent bg-white/70 backdrop-blur-sm"
+            ? "border-b border-slate-200/90 bg-surface/95 shadow-soft-sm backdrop-blur-md"
+            : "border-b border-transparent bg-surface/70 backdrop-blur-sm"
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
           <Link to="/" className="flex items-center" aria-label="CityPulse AI home">
-            <img
-              src={Logo}
-              alt="CityPulse AI"
-              className="h-12 w-auto object-contain sm:h-14"
-            />
+            <LightPlate padding="sm" rounded="rounded-lg">
+              <img
+                src={Logo}
+                alt="CityPulse AI"
+                className="h-12 w-auto object-contain sm:h-14"
+              />
+            </LightPlate>
           </Link>
 
           <NavLinks
@@ -98,6 +102,8 @@ const Navbar = () => {
           />
 
           <div className="hidden items-center gap-3 xl:flex">
+            <ThemeToggle />
+
             <Link to="/officer/login">
               <Button variant="outline" size="sm">
                 Staff Portal

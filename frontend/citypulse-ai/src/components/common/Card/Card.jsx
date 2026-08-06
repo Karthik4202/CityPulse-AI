@@ -12,7 +12,7 @@ const Card = ({ children, className = "", hover = false, padding = "md" }) => {
         rounded-xl
         border
         border-slate-200
-        bg-white
+        bg-surface
         shadow-soft-sm
         transition
         duration-200

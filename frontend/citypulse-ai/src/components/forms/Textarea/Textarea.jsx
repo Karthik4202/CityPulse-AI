@@ -58,7 +58,7 @@ const Textarea = ({
           ${
             disabled
               ? "cursor-not-allowed bg-slate-100 text-slate-400"
-              : "bg-white"
+              : "bg-surface"
           }
         `}
         {...props}

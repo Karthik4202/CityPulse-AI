@@ -163,7 +163,7 @@ const Departments = () => {
               return (
                 <div
                   key={department.departmentId}
-                  className="rounded-xl border border-slate-200 bg-canvas p-5 transition hover:border-brand-200 hover:bg-white hover:shadow-soft-sm"
+                  className="rounded-xl border border-slate-200 bg-canvas p-5 transition hover:border-brand-200 hover:bg-surface hover:shadow-soft-sm"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50">
                     <Building2

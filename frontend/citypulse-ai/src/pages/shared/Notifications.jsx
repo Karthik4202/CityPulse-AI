@@ -203,13 +203,13 @@ const Notifications = () => {
               className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
                 active
                   ? "bg-brand-700 text-white shadow-soft-sm"
-                  : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-canvas"
+                  : "bg-surface text-slate-600 ring-1 ring-slate-200 hover:bg-canvas"
               }`}
             >
               {item.label}
               <span
                 className={`rounded-md px-1.5 py-0.5 text-[11px] ${
-                  active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                  active ? "bg-surface/20 text-white" : "bg-slate-100 text-slate-500"
                 }`}
               >
                 {count}

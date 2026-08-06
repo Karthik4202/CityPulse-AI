@@ -1,8 +1,5 @@
 @import "./variables.css";
 
-/*
- * Wrapped in Tailwind's "base" cascade layer so utilities can override resets.
- */
 @layer base {
   *,
   *::before,
@@ -35,12 +32,15 @@
     min-height: 100vh;
     overflow-x: hidden;
     font-family: var(--font-sans);
-    background-color: var(--color-background);
-    color: var(--color-text-primary);
+    background-color: var(--background);
+    color: var(--text-primary);
     line-height: var(--leading-normal);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    transition:
+      background-color var(--transition),
+      color var(--transition);
   }
 
   h1,
@@ -51,7 +51,7 @@
   h6 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
-    color: var(--color-text-primary);
+    color: var(--text-primary);
   }
 
   a {
@@ -84,7 +84,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 2px solid var(--brand-600);
     outline-offset: 2px;
   }
 }

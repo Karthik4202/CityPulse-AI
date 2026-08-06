@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 
+import LightPlate from "@/components/common/LightPlate";
 import SmartCity from "@/assets/illustrations/smart-city.svg";
 
 const HeroIllustration = () => {
@@ -12,12 +13,18 @@ const HeroIllustration = () => {
     >
       <div className="absolute h-[70%] w-[70%] rounded-full bg-brand-100/50 blur-3xl" />
 
-      <img
-        src={SmartCity}
-        alt="CityPulse AI smart city monitoring"
-        className="relative z-10 w-full max-w-md object-contain sm:max-w-lg lg:max-w-2xl"
-        draggable={false}
-      />
+      <LightPlate
+        padding="lg"
+        rounded="rounded-2xl"
+        className="relative z-10 w-full max-w-md sm:max-w-lg lg:max-w-2xl"
+      >
+        <img
+          src={SmartCity}
+          alt="CityPulse AI smart city monitoring"
+          className="w-full object-contain"
+          draggable={false}
+        />
+      </LightPlate>
     </motion.div>
   );
 };

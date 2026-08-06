@@ -132,7 +132,7 @@ const ComplaintQueueTable = ({
             key={complaint.complaintId}
             type="button"
             onClick={() => handleView(complaint.complaintId)}
-            className="w-full rounded-lg border border-slate-200 bg-canvas px-4 py-3 text-left transition hover:border-brand-200 hover:bg-white"
+            className="w-full rounded-lg border border-slate-200 bg-canvas px-4 py-3 text-left transition hover:border-brand-200 hover:bg-surface"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">

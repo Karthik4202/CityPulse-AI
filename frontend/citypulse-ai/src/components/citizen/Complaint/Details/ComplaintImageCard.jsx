@@ -16,7 +16,7 @@ const ComplaintImageCard = ({ complaint }) => {
   }
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-soft-sm">
+    <figure className="overflow-hidden rounded-xl border border-slate-200 bg-surface shadow-soft-sm">
       <div className="bg-canvas">
         <img
           src={complaint.imageUrl}

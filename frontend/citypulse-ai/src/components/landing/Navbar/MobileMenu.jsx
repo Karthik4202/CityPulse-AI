@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 
 import Button from "@/components/common/Button/Button";
+import ThemeToggle from "@/components/common/ThemeToggle";
 
 const navigationItems = [
   { label: "Home", id: "home" },
@@ -40,7 +41,7 @@ const MobileMenu = ({ open, onClose, onNavigate }) => {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="fixed right-0 top-0 z-50 flex h-screen w-[min(85vw,20rem)] flex-col bg-white shadow-soft-lg xl:hidden"
+            className="fixed right-0 top-0 z-50 flex h-screen w-[min(85vw,20rem)] flex-col bg-surface shadow-soft-lg xl:hidden"
           >
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-5">
               <div>
@@ -76,6 +77,10 @@ const MobileMenu = ({ open, onClose, onNavigate }) => {
             </nav>
 
             <div className="space-y-3 border-t border-slate-200 p-5">
+              <div className="flex justify-center">
+                <ThemeToggle variant="segmented" />
+              </div>
+
               <Link to="/officer/login" onClick={onClose} className="block">
                 <Button variant="outline" fullWidth>
                   Staff Portal

@@ -43,7 +43,7 @@ const LoadingSkeleton = ({ cards = 6, rows, variant }) => {
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="animate-pulse rounded-xl border border-slate-200 bg-white p-5 shadow-soft-sm"
+          className="animate-pulse rounded-xl border border-slate-200 bg-surface p-5 shadow-soft-sm"
         >
           <div className="h-11 w-11 rounded-lg bg-slate-200" />
           <div className="mt-5 h-8 w-16 rounded-md bg-slate-200" />

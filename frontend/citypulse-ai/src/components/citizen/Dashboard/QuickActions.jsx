@@ -38,7 +38,7 @@ const QuickActions = () => {
           <Link
             key={action.title}
             to={action.path}
-            className="group flex items-center gap-3 rounded-lg border border-slate-200 bg-canvas px-4 py-3 transition duration-200 hover:border-brand-200 hover:bg-white hover:shadow-soft-sm"
+            className="group flex items-center gap-3 rounded-lg border border-slate-200 bg-canvas px-4 py-3 transition duration-200 hover:border-brand-200 hover:bg-surface hover:shadow-soft-sm"
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-800">
               <Icon size={18} aria-hidden="true" />

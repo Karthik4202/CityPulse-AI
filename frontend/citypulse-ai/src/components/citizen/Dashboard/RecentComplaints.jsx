@@ -131,7 +131,7 @@ const RecentComplaints = ({ complaints = [], loading = false }) => {
                 key={complaint.complaintId}
                 type="button"
                 onClick={() => handleView(complaint.complaintId)}
-                className="w-full rounded-lg border border-slate-200 bg-canvas p-4 text-left transition hover:border-brand-200 hover:bg-white"
+                className="w-full rounded-lg border border-slate-200 bg-canvas p-4 text-left transition hover:border-brand-200 hover:bg-surface"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">

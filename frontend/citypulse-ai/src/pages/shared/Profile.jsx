@@ -1,4 +1,5 @@
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
+import ThemeToggle from "@/components/common/ThemeToggle";
 import ProfileForm from "@/components/shared/ProfileForm";
 
 const Profile = () => {
@@ -7,6 +8,7 @@ const Profile = () => {
       <DashboardHeader
         title="My profile"
         subtitle="Update your personal details and keep your account secure."
+        action={<ThemeToggle variant="segmented" />}
       />
 
       <ProfileForm />

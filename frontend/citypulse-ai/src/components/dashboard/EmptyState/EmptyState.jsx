@@ -1,3 +1,4 @@
+import LightPlate from "@/components/common/LightPlate";
 import EmptyIllustration from "@/assets/illustrations/empty-state.svg";
 
 const EmptyState = ({
@@ -7,12 +8,14 @@ const EmptyState = ({
 }) => {
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center">
-      <img
-        src={EmptyIllustration}
-        alt=""
-        className="w-48 max-w-full opacity-90"
-        draggable={false}
-      />
+      <LightPlate padding="md" rounded="rounded-2xl">
+        <img
+          src={EmptyIllustration}
+          alt=""
+          className="w-48 max-w-full opacity-90"
+          draggable={false}
+        />
+      </LightPlate>
 
       <h2 className="mt-5 text-lg font-semibold text-slate-900">{title}</h2>
 

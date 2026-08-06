@@ -57,7 +57,7 @@ const Officers = () => {
             {officers.map((officer) => (
               <div
                 key={officer.officerId}
-                className="rounded-xl border border-slate-200 bg-canvas p-4 transition hover:border-brand-200 hover:bg-white hover:shadow-soft-sm"
+                className="rounded-xl border border-slate-200 bg-canvas p-4 transition hover:border-brand-200 hover:bg-surface hover:shadow-soft-sm"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-800">

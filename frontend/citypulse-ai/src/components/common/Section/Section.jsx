@@ -8,7 +8,7 @@ const Section = ({
   tone = "default",
 }) => {
   const tones = {
-    default: "bg-white",
+    default: "bg-surface",
     muted: "bg-canvas",
     brand: "bg-brand-50/40",
   };

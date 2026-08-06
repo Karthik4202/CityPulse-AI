@@ -69,7 +69,7 @@ const ComplaintStatusTracker = ({ status }) => {
       : `Step ${current + 1} of ${STAGES.length} · ${STAGES[current]?.label}`;
 
   return (
-    <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-soft-sm">
+    <section className="overflow-hidden rounded-xl border border-slate-200 bg-surface shadow-soft-sm">
       <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
         <div>
           <h2 className="text-base font-semibold tracking-tight text-slate-900">
@@ -116,8 +116,8 @@ const ComplaintStatusTracker = ({ status }) => {
                       done
                         ? "bg-brand-700 text-white shadow-soft-sm"
                         : active
-                          ? "bg-white text-brand-800 ring-[3px] ring-brand-600"
-                          : "bg-white text-slate-400 ring-2 ring-slate-200"
+                          ? "bg-surface text-brand-800 ring-[3px] ring-brand-600"
+                          : "bg-surface text-slate-400 ring-2 ring-slate-200"
                     }`}
                     aria-current={active ? "step" : undefined}
                   >
@@ -174,8 +174,8 @@ const ComplaintStatusTracker = ({ status }) => {
                     done
                       ? "bg-brand-700 text-white"
                       : active
-                        ? "bg-white text-brand-800 ring-[3px] ring-brand-600"
-                        : "bg-white text-slate-400 ring-2 ring-slate-200"
+                        ? "bg-surface text-brand-800 ring-[3px] ring-brand-600"
+                        : "bg-surface text-slate-400 ring-2 ring-slate-200"
                   }`}
                   aria-current={active ? "step" : undefined}
                 >

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import SectionTitle from "@/components/common/SectionTitle/SectionTitle";
+import LightPlate from "@/components/common/LightPlate";
 import AIAnalysis from "@/assets/illustrations/ai-analysis.svg";
 
 const features = [
@@ -52,7 +53,7 @@ const features = [
 
 const Features = () => {
   return (
-    <section id="features" className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id="features" className="bg-surface py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionTitle
           eyebrow="Capabilities"
@@ -70,12 +71,18 @@ const Features = () => {
           >
             <div className="relative w-full max-w-md">
               <div className="absolute inset-10 rounded-full bg-brand-100/50 blur-3xl" />
-              <img
-                src={AIAnalysis}
-                alt="AI-assisted complaint analysis workflow"
-                className="relative z-10 mx-auto w-full object-contain"
-                draggable={false}
-              />
+              <LightPlate
+                padding="lg"
+                rounded="rounded-2xl"
+                className="relative z-10 w-full"
+              >
+                <img
+                  src={AIAnalysis}
+                  alt="AI-assisted complaint analysis workflow"
+                  className="mx-auto w-full object-contain"
+                  draggable={false}
+                />
+              </LightPlate>
             </div>
           </motion.div>
 
@@ -90,7 +97,7 @@ const Features = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.35, delay: index * 0.05 }}
-                  className="rounded-xl border border-slate-200 bg-canvas p-5 shadow-soft-sm transition duration-200 hover:border-brand-200 hover:bg-white hover:shadow-soft-md"
+                  className="rounded-xl border border-slate-200 bg-canvas p-5 shadow-soft-sm transition duration-200 hover:border-brand-200 hover:bg-surface hover:shadow-soft-md"
                 >
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-800">
                     <Icon size={18} aria-hidden="true" />

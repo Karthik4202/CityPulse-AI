@@ -10,6 +10,7 @@ import {
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import ThemeToggle from "@/components/common/ThemeToggle";
 import useAuth from "@/hooks/useAuth";
 import useNotifications from "@/hooks/useNotifications";
 import { ROLES } from "@/constants/roles";
@@ -38,7 +39,7 @@ const Topbar = ({ onMenuClick, collapsed, toggleSidebar }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-surface/95 backdrop-blur">
       <div className="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <button
@@ -75,6 +76,8 @@ const Topbar = ({ onMenuClick, collapsed, toggleSidebar }) => {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
+
           <button
             type="button"
             onClick={() => navigate("/notifications")}
@@ -127,7 +130,7 @@ const Topbar = ({ onMenuClick, collapsed, toggleSidebar }) => {
 
                 <div
                   role="menu"
-                  className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-soft-md"
+                  className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-surface shadow-soft-md"
                 >
                   <button
                     type="button"

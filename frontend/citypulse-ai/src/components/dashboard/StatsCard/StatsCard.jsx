@@ -8,29 +8,29 @@ const colors = {
     badge: "text-brand-700",
   },
   green: {
-    bg: "bg-green-50",
-    text: "text-green-800",
-    badge: "text-green-700",
+    bg: "bg-[var(--color-success-bg)]",
+    text: "text-[var(--color-success-fg)]",
+    badge: "text-[var(--color-success)]",
   },
   orange: {
-    bg: "bg-amber-50",
-    text: "text-amber-800",
-    badge: "text-amber-700",
+    bg: "bg-[var(--color-warning-bg)]",
+    text: "text-[var(--color-warning-fg)]",
+    badge: "text-[var(--color-warning)]",
   },
   red: {
-    bg: "bg-red-50",
-    text: "text-red-800",
-    badge: "text-red-700",
+    bg: "bg-[var(--color-danger-bg)]",
+    text: "text-[var(--color-danger-fg)]",
+    badge: "text-[var(--color-danger)]",
   },
   purple: {
-    bg: "bg-sky-50",
-    text: "text-sky-800",
-    badge: "text-sky-700",
+    bg: "bg-[var(--color-sky-bg)]",
+    text: "text-[var(--color-sky-fg)]",
+    badge: "text-[var(--color-info)]",
   },
   teal: {
-    bg: "bg-teal-50",
-    text: "text-teal-800",
-    badge: "text-teal-700",
+    bg: "bg-[var(--color-cyan-bg)]",
+    text: "text-[var(--color-cyan-fg)]",
+    badge: "text-[var(--color-cyan-fg)]",
   },
 };
 
@@ -48,7 +48,7 @@ const StatsCard = ({
     <motion.div
       whileHover={{ y: -2 }}
       transition={{ duration: 0.2 }}
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-soft-sm transition duration-200 hover:border-brand-200 hover:shadow-soft-md"
+      className="rounded-xl border border-slate-200 bg-surface p-5 shadow-soft-sm transition duration-200 hover:border-brand-200 hover:shadow-soft-md"
     >
       <div className="flex items-start justify-between gap-3">
         <div

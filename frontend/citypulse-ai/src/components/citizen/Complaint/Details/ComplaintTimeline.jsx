@@ -4,7 +4,7 @@ import dateUtils from "@/utils/dateUtils";
 
 const ComplaintTimeline = ({ history = [] }) => {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white shadow-soft-sm">
+    <section className="rounded-xl border border-slate-200 bg-surface shadow-soft-sm">
       <div className="border-b border-slate-200 px-5 py-4 md:px-6">
         <h2 className="text-base font-semibold text-slate-900">Activity timeline</h2>
         <p className="mt-0.5 text-xs text-slate-500">
@@ -28,7 +28,7 @@ const ComplaintTimeline = ({ history = [] }) => {
                   <Clock3 size={13} aria-hidden="true" />
                 </span>
 
-                <div className="rounded-lg border border-slate-200 bg-canvas p-4 transition hover:border-brand-200 hover:bg-white">
+                <div className="rounded-lg border border-slate-200 bg-canvas p-4 transition hover:border-brand-200 hover:bg-surface">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                     <h3 className="text-sm font-semibold text-slate-900">
                       {item.action?.replaceAll("_", " ") || "Update"}
@@ -53,7 +53,7 @@ const ComplaintTimeline = ({ history = [] }) => {
 
                   {(item.oldValue || item.newValue) && (
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                      <span className="rounded-md bg-white px-2 py-1 font-medium text-slate-600 ring-1 ring-slate-200">
+                      <span className="rounded-md bg-surface px-2 py-1 font-medium text-slate-600 ring-1 ring-slate-200">
                         {item.oldValue || "—"}
                       </span>
                       <ArrowRight size={12} className="text-slate-400" aria-hidden="true" />

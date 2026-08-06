@@ -267,7 +267,7 @@ const ComplaintForm = () => {
           </div>
         </SectionCard>
 
-        <div className="flex flex-col-reverse gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-soft-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col-reverse gap-3 rounded-xl border border-slate-200 bg-surface p-4 shadow-soft-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p className="text-center text-xs text-slate-500 sm:text-left">
             Your report is routed after AI classification and manager review.
           </p>
