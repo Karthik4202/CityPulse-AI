@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   UserCheck,
   Users,
+  BarChart3,
 } from "lucide-react";
 
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
@@ -20,12 +21,26 @@ import SectionCard from "@/components/dashboard/SectionCard";
 import LoadingSkeleton from "@/components/dashboard/LoadingSkeleton";
 import Button from "@/components/common/Button/Button";
 import DashboardQuickActions from "@/components/shared/DashboardQuickActions";
-import WorkloadProgress from "@/components/shared/WorkloadProgress";
+import ComplaintQueueTable from "@/components/shared/ComplaintQueueTable";
+import { StatisticsCharts, emptyStatistics } from "@/components/dashboard/Charts";
 
 import adminService from "@/services/adminService";
+import complaintService from "@/services/complaintService";
 import useAuth from "@/hooks/useAuth";
 
 const QUICK_ACTIONS = [
+  {
+    title: "All complaints",
+    description: "Browse the full registry",
+    icon: ClipboardList,
+    path: "/admin/complaints",
+  },
+  {
+    title: "Statistics",
+    description: "Platform charts and trends",
+    icon: BarChart3,
+    path: "/admin/statistics",
+  },
   {
     title: "Manage users",
     description: "Citizens and staff accounts",
@@ -46,14 +61,6 @@ const QUICK_ACTIONS = [
   },
 ];
 
-const WORKLOAD_STAGES = [
-  { key: "openComplaints", label: "Open", tone: "bg-amber-500" },
-  { key: "underReviewComplaints", label: "Under Review", tone: "bg-sky-500" },
-  { key: "assignedComplaints", label: "Assigned", tone: "bg-teal-500" },
-  { key: "inProgressComplaints", label: "In Progress", tone: "bg-brand-600" },
-  { key: "resolvedComplaints", label: "Resolved", tone: "bg-green-600" },
-];
-
 const Dashboard = () => {
   const { user } = useAuth();
 
@@ -71,6 +78,8 @@ const Dashboard = () => {
     totalDepartments: 0,
   });
 
+  const [complaints, setComplaints] = useState([]);
+  const [statistics, setStatistics] = useState(emptyStatistics);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -81,9 +90,16 @@ const Dashboard = () => {
     try {
       setLoading(true);
 
-      const response = await adminService.getDashboard();
+      const [dashboardResponse, complaintsResponse, statisticsResponse] =
+        await Promise.all([
+          adminService.getDashboard(),
+          complaintService.getAllComplaints(),
+          adminService.getStatistics(),
+        ]);
 
-      setDashboard(response);
+      setDashboard(dashboardResponse);
+      setComplaints(complaintsResponse ?? []);
+      setStatistics(statisticsResponse ?? emptyStatistics);
     } catch (error) {
       console.error(error);
     } finally {
@@ -204,6 +220,35 @@ const Dashboard = () => {
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <SectionCard
+            title="All complaints"
+            subtitle="Latest platform complaints across every department."
+            action={
+              <Link to="/admin/complaints">
+                <Button size="sm" variant="outline">
+                  View all
+                </Button>
+              </Link>
+            }
+          >
+            {loading ? (
+              <LoadingSkeleton rows={4} />
+            ) : (
+              <ComplaintQueueTable
+                complaints={complaints.slice(0, 6)}
+                detailBasePath="/admin/complaints"
+                emptyTitle="No complaints yet"
+                emptyDescription="Citizen filings will appear here as they come in."
+              />
+            )}
+          </SectionCard>
+
+          <StatisticsCharts
+            statistics={statistics}
+            loading={loading}
+            statisticsPath="/admin/statistics"
+          />
+
+          <SectionCard
             title="Platform overview"
             subtitle="Registered users and departments across CityPulse AI."
             action={
@@ -224,16 +269,6 @@ const Dashboard = () => {
               </div>
             )}
           </SectionCard>
-
-          <WorkloadProgress
-            title="Complaint lifecycle"
-            subtitle="How platform complaints are distributed across stages."
-            dashboard={dashboard}
-            stages={WORKLOAD_STAGES}
-            totalKey="totalComplaints"
-            resolvedKey="resolvedComplaints"
-            loading={loading}
-          />
         </div>
 
         <div className="space-y-6">

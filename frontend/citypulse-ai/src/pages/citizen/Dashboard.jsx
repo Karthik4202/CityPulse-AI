@@ -5,11 +5,11 @@ import { PlusCircle } from "lucide-react";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import SectionCard from "@/components/dashboard/SectionCard";
 import Button from "@/components/common/Button/Button";
+import { StatisticsCharts, emptyStatistics } from "@/components/dashboard/Charts";
 import {
   DashboardStats,
   RecentComplaints,
   QuickActions,
-  ComplaintProgress,
   DashboardNotifications,
 } from "@/components/citizen/Dashboard";
 
@@ -30,6 +30,7 @@ const Dashboard = () => {
   });
 
   const [complaints, setComplaints] = useState([]);
+  const [statistics, setStatistics] = useState(emptyStatistics);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -40,13 +41,16 @@ const Dashboard = () => {
     try {
       setLoading(true);
 
-      const [dashboardResponse, complaintsResponse] = await Promise.all([
-        userService.getDashboard(),
-        complaintService.getMyComplaints(),
-      ]);
+      const [dashboardResponse, complaintsResponse, statisticsResponse] =
+        await Promise.all([
+          userService.getDashboard(),
+          complaintService.getMyComplaints(),
+          userService.getStatistics(),
+        ]);
 
       setDashboard(dashboardResponse);
       setComplaints(complaintsResponse ?? []);
+      setStatistics(statisticsResponse ?? emptyStatistics);
     } catch (error) {
       console.error(error);
     } finally {
@@ -76,7 +80,11 @@ const Dashboard = () => {
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <RecentComplaints complaints={complaints} loading={loading} />
-          <ComplaintProgress dashboard={dashboard} loading={loading} />
+          <StatisticsCharts
+            statistics={statistics}
+            loading={loading}
+            statisticsPath="/citizen/statistics"
+          />
         </div>
 
         <div className="space-y-6">

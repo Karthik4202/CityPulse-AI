@@ -24,6 +24,8 @@ import com.citypulseai.role.entity.Role;
 import com.citypulseai.role.enums.RoleType;
 import com.citypulseai.role.exception.RoleNotFoundException;
 import com.citypulseai.role.repository.RoleRepository;
+import com.citypulseai.statistics.dto.ComplaintStatisticsResponse;
+import com.citypulseai.statistics.service.ComplaintStatisticsService;
 import com.citypulseai.user.entity.User;
 import com.citypulseai.user.exception.DepartmentManagerAlreadyExistsException;
 import com.citypulseai.user.exception.EmailAlreadyExistsException;
@@ -49,6 +51,7 @@ public class AdminServiceImpl implements AdminService{
 	private final RoleRepository roleRepository;
 	private final PasswordEncoder passwordEncoder;
 	private final UserIdGenerator userIdGenerator;
+	private final ComplaintStatisticsService complaintStatisticsService;
 	
 	@Override
 	@Transactional(readOnly = true)
@@ -67,6 +70,12 @@ public class AdminServiceImpl implements AdminService{
 	            .totalDepartmentManagers(userRepository.countByRole_RoleType(RoleType.DEPARTMENT_MANAGER))
 	            .totalDepartments(departmentRepository.count())
 	            .build();
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public ComplaintStatisticsResponse getStatistics() {
+	    return complaintStatisticsService.getPlatformStatistics();
 	}
 	
 	@Override

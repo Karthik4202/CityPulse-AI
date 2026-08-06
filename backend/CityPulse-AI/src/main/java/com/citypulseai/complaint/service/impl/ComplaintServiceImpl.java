@@ -156,8 +156,8 @@ public class ComplaintServiceImpl implements ComplaintService{
 	@Transactional(readOnly = true)
 	public List<ComplaintResponse> getAllComplaints() {
 		
-		List<Complaint> allComplaints = complaintRepository.findAll();
-		
+		List<Complaint> allComplaints = complaintRepository.findAllWithAssociations();
+
 		return allComplaints.stream()
 				.map(complaintMapper::toResponse)
 				.collect(Collectors.toList());

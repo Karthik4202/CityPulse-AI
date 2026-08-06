@@ -9,6 +9,7 @@ import {
   Hourglass,
   Loader2,
   Users,
+  BarChart3,
 } from "lucide-react";
 
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
@@ -18,7 +19,7 @@ import LoadingSkeleton from "@/components/dashboard/LoadingSkeleton";
 import Button from "@/components/common/Button/Button";
 import ComplaintQueueTable from "@/components/shared/ComplaintQueueTable";
 import DashboardQuickActions from "@/components/shared/DashboardQuickActions";
-import WorkloadProgress from "@/components/shared/WorkloadProgress";
+import { StatisticsCharts, emptyStatistics } from "@/components/dashboard/Charts";
 
 import departmentManagerService from "@/services/departmentManagerService";
 import useAuth from "@/hooks/useAuth";
@@ -29,6 +30,12 @@ const QUICK_ACTIONS = [
     description: "Review AI recommendations",
     icon: ClipboardList,
     path: "/department-manager/complaints",
+  },
+  {
+    title: "Statistics",
+    description: "Department charts and trends",
+    icon: BarChart3,
+    path: "/department-manager/statistics",
   },
   {
     title: "Active complaints",
@@ -56,17 +63,6 @@ const QUICK_ACTIONS = [
   },
 ];
 
-const WORKLOAD_STAGES = [
-  {
-    key: "pendingReviewComplaints",
-    label: "Pending Review",
-    tone: "bg-amber-500",
-  },
-  { key: "assignedComplaints", label: "Assigned", tone: "bg-brand-600" },
-  { key: "inProgressComplaints", label: "In Progress", tone: "bg-teal-500" },
-  { key: "resolvedComplaints", label: "Resolved", tone: "bg-green-600" },
-];
-
 const Dashboard = () => {
   const { user } = useAuth();
 
@@ -79,6 +75,7 @@ const Dashboard = () => {
   });
 
   const [queue, setQueue] = useState([]);
+  const [statistics, setStatistics] = useState(emptyStatistics);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -89,13 +86,16 @@ const Dashboard = () => {
     try {
       setLoading(true);
 
-      const [dashboardResponse, queueResponse] = await Promise.all([
-        departmentManagerService.getDashboard(),
-        departmentManagerService.getComplaintQueue(),
-      ]);
+      const [dashboardResponse, queueResponse, statisticsResponse] =
+        await Promise.all([
+          departmentManagerService.getDashboard(),
+          departmentManagerService.getComplaintQueue(),
+          departmentManagerService.getStatistics(),
+        ]);
 
       setDashboard(dashboardResponse);
       setQueue(queueResponse ?? []);
+      setStatistics(statisticsResponse ?? emptyStatistics);
     } catch (error) {
       console.error(error);
     } finally {
@@ -195,13 +195,10 @@ const Dashboard = () => {
             )}
           </SectionCard>
 
-          <WorkloadProgress
-            title="Department workload"
-            subtitle="How the department caseload is distributed."
-            dashboard={dashboard}
-            stages={WORKLOAD_STAGES}
-            resolvedKey="resolvedComplaints"
+          <StatisticsCharts
+            statistics={statistics}
             loading={loading}
+            statisticsPath="/department-manager/statistics"
           />
         </div>
 

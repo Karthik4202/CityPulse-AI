@@ -15,7 +15,7 @@ import LoadingSkeleton from "@/components/dashboard/LoadingSkeleton";
 import Button from "@/components/common/Button/Button";
 import ComplaintQueueTable from "@/components/shared/ComplaintQueueTable";
 import DashboardQuickActions from "@/components/shared/DashboardQuickActions";
-import WorkloadProgress from "@/components/shared/WorkloadProgress";
+import { StatisticsCharts, emptyStatistics } from "@/components/dashboard/Charts";
 
 import officerService from "@/services/officerService";
 import useAuth from "@/hooks/useAuth";
@@ -26,6 +26,12 @@ const QUICK_ACTIONS = [
     description: "Open your full work queue",
     icon: ClipboardList,
     path: "/officer/complaints",
+  },
+  {
+    title: "Statistics",
+    description: "Workload charts and trends",
+    icon: Hourglass,
+    path: "/officer/statistics",
   },
   {
     title: "Notifications",
@@ -41,12 +47,6 @@ const QUICK_ACTIONS = [
   },
 ];
 
-const WORKLOAD_STAGES = [
-  { key: "assignedComplaints", label: "Assigned", tone: "bg-brand-600" },
-  { key: "inProgressComplaints", label: "In Progress", tone: "bg-amber-500" },
-  { key: "resolvedComplaints", label: "Resolved", tone: "bg-green-600" },
-];
-
 const Dashboard = () => {
   const { user } = useAuth();
 
@@ -57,6 +57,7 @@ const Dashboard = () => {
   });
 
   const [complaints, setComplaints] = useState([]);
+  const [statistics, setStatistics] = useState(emptyStatistics);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -67,13 +68,16 @@ const Dashboard = () => {
     try {
       setLoading(true);
 
-      const [dashboardResponse, complaintsResponse] = await Promise.all([
-        officerService.getDashboard(),
-        officerService.getMyAssignedComplaints(),
-      ]);
+      const [dashboardResponse, complaintsResponse, statisticsResponse] =
+        await Promise.all([
+          officerService.getDashboard(),
+          officerService.getMyAssignedComplaints(),
+          officerService.getStatistics(),
+        ]);
 
       setDashboard(dashboardResponse);
       setComplaints(complaintsResponse ?? []);
+      setStatistics(statisticsResponse ?? emptyStatistics);
     } catch (error) {
       console.error(error);
     } finally {
@@ -160,13 +164,10 @@ const Dashboard = () => {
             )}
           </SectionCard>
 
-          <WorkloadProgress
-            title="Your workload"
-            subtitle="How your assignments break down across statuses."
-            dashboard={dashboard}
-            stages={WORKLOAD_STAGES}
-            resolvedKey="resolvedComplaints"
+          <StatisticsCharts
+            statistics={statistics}
             loading={loading}
+            statisticsPath="/officer/statistics"
           />
         </div>
 

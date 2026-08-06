@@ -34,6 +34,8 @@ import com.citypulseai.notification.dto.NotificationMessages;
 import com.citypulseai.notification.entity.NotificationType;
 import com.citypulseai.notification.service.NotificationService;
 import com.citypulseai.role.enums.RoleType;
+import com.citypulseai.statistics.dto.ComplaintStatisticsResponse;
+import com.citypulseai.statistics.service.ComplaintStatisticsService;
 import com.citypulseai.user.entity.User;
 import com.citypulseai.user.exception.UserNotFoundException;
 import com.citypulseai.user.repository.UserRepository;
@@ -62,6 +64,8 @@ public class DepartmentManagerServiceImpl implements DepartmentManagerService{
 	private final NotificationService notificationService;
 	
 	private final DepartmentRepository departmentRepository;
+
+	private final ComplaintStatisticsService complaintStatisticsService;
 	
 	@Override
 	@Transactional(readOnly = true)
@@ -314,6 +318,20 @@ public class DepartmentManagerServiceImpl implements DepartmentManagerService{
 	                            department,
 	                            ComplaintPriority.CRITICAL))
 	            .build();
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public ComplaintStatisticsResponse getStatistics() {
+	    User manager = currentUserService.getCurrentUser();
+	    Department department = manager.getDepartment();
+
+	    if (department == null) {
+	        throw new DepartmentNotFoundException(
+	                "Department Manager is not assigned to any department.");
+	    }
+
+	    return complaintStatisticsService.getDepartmentStatistics(department);
 	}
 	
 	@Override

@@ -40,5 +40,7 @@ public class ComplaintResponse {
 
 	private String assignedOfficerName;
 
+	private String citizenName;
+
 	private LocalDateTime createdAt;
 }

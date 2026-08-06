@@ -23,6 +23,7 @@ import com.citypulseai.departmentmanager.dto.DepartmentDashboardResponse;
 import com.citypulseai.departmentmanager.dto.OfficerResponse;
 import com.citypulseai.departmentmanager.dto.OverrideAIRecommendationRequest;
 import com.citypulseai.departmentmanager.service.DepartmentManagerService;
+import com.citypulseai.statistics.dto.ComplaintStatisticsResponse;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -135,6 +136,21 @@ public class DepartmentManagerController {
 	            ApiResponse.<DepartmentDashboardResponse>builder()
 	                    .success(true)
 	                    .message("Department dashboard retrieved successfully.")
+	                    .data(response)
+	                    .build());
+	}
+
+	@GetMapping("/statistics")
+	@PreAuthorize("hasRole('DEPARTMENT_MANAGER')")
+	public ResponseEntity<ApiResponse<ComplaintStatisticsResponse>> getStatistics() {
+
+	    ComplaintStatisticsResponse response =
+	            departmentManagerService.getStatistics();
+
+	    return ResponseEntity.ok(
+	            ApiResponse.<ComplaintStatisticsResponse>builder()
+	                    .success(true)
+	                    .message("Statistics retrieved successfully.")
 	                    .data(response)
 	                    .build());
 	}
