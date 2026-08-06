@@ -178,21 +178,6 @@ docker compose up --build
  
 ---
  
-## 📸 Screenshots
- 
-Add screenshots of:
- 
-- Login Page
-- Citizen Dashboard
-- Create Complaint
-- AI Analysis
-- Department Manager Dashboard
-- Officer Dashboard
-- Admin Dashboard
-- Notifications
- 
----
- 
 ## 🔒 Security Features
  
 - JWT Authentication
